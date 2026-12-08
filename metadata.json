@@ -1,0 +1,11 @@
+{
+  "name": "Remix ZKC INDIA ENTERPRISE HRMS",
+  "description": "Enterprise Human Resource Management System with attendance, payroll, 360° employee dossier, field operations, tools lab, and multi-tier workflows.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,2728 @@
+# ZKC INDIA HRMS — COMPLETE ONBOARDING & LMS MODULE
+
+Build a fully functional, enterprise-grade **Onboarding & Learning Management System (LMS)** inside the existing **ZKC INDIA HUMAN RESOURCE MANAGEMENT SYSTEM**.
+
+This must NOT be a collection of static UI screens.
+
+The entire module must work as one connected workflow:
+
+**Employee Created → Enroll Employee → Assign Onboarding Program → Documents → Induction → Training → Courses → Videos/Documents → Quiz → Assessment → Practical Training → Certification → Final Checklist → HR Approval → Onboarding Completed**
+
+Every function must actually work with persistent database records.
+
+Do not create fake buttons, static progress bars, hardcoded completion states, disconnected pages, or dummy workflows.
+
+---
+
+# 1. CORE OBJECTIVE
+
+The purpose of this module is to manage the employee journey from the moment an employee is registered until the employee successfully completes the organization's onboarding, mandatory learning, assessments, certifications and final HR approval.
+
+The system must automatically control:
+
+- What the employee needs to complete
+- Which documents are required
+- Which training is assigned
+- Which courses are available
+- Which courses are locked
+- Which assessments are available
+- Which practical training is pending
+- Which certifications are eligible
+- Which checklist items are completed
+- What the employee should do next
+- When HR intervention is required
+- When onboarding can be marked completed
+
+The system must use an **event-driven prerequisite and completion engine**.
+
+---
+
+# 2. EXISTING ZKC INDIA HRMS DESIGN
+
+Maintain the existing ZKC INDIA HRMS visual identity.
+
+Use:
+
+- Dark navy sidebar/header
+- White/light content background
+- Professional enterprise appearance
+- Blue primary actions
+- Green success states
+- Red error states
+- Amber warning states
+- Clean cards
+- Rounded corners
+- Clear typography
+- Professional spacing
+- Responsive layout
+- Desktop-first enterprise HRMS design
+
+The existing sidebar should contain:
+
+### PEOPLE & TALENT
+
+- Employees Directory
+- 360° Employee Dossier
+- Recruitment & ATS
+- **Onboarding & LMS**
+- Probation Tracking
+- Performance & OKRs
+- HR Letters Generator
+
+Do NOT create a separate:
+
+**HR Document Vault**
+
+sidebar menu.
+
+The document functionality belongs inside:
+
+**Onboarding & LMS → Documents**
+
+---
+
+# 3. ONBOARDING & LMS MAIN STRUCTURE
+
+When the user opens:
+
+**People & Talent → Onboarding & LMS**
+
+show:
+
+```text
+Onboarding & LMS
+
+├── Dashboard
+├── New Joiners
+├── Onboarding Programs
+├── Employee Onboarding
+├── Documents
+├── Induction
+├── Training
+├── Course Library
+├── Assessments
+├── Practical Training
+├── Certifications
+├── Final Checklist
+├── Learning Calendar
+├── Trainers
+└── Reports
+```
+
+All sections must use the same underlying employee, onboarding, course, training and certification records.
+
+Do not create duplicate data systems.
+
+---
+
+# 4. ONBOARDING DASHBOARD
+
+Create a professional dashboard.
+
+Display:
+
+### Employee Statistics
+
+- New Joiners
+- Active Onboarding
+- Onboarding Due Soon
+- Overdue Onboarding
+- Training In Progress
+- Assessment Pending
+- Certification Pending
+- Final Checklist Pending
+- Completed Onboarding
+
+Example:
+
+```text
+NEW JOINERS
+24
+
+ACTIVE ONBOARDING
+18
+
+TRAINING IN PROGRESS
+11
+
+ASSESSMENT PENDING
+6
+
+CERTIFICATION PENDING
+4
+
+FINAL REVIEW
+3
+
+COMPLETED
+42
+```
+
+Every card must be clickable and filter the appropriate records.
+
+---
+
+# 5. NEW EMPLOYEE ENROLLMENT
+
+The existing:
+
+**Add New Enterprise Employee**
+
+workflow should remain connected to Onboarding & LMS.
+
+After successfully registering an employee, show:
+
+# Employee Created Successfully
+
+Actions:
+
+**View Employee**
+
+**Start Onboarding**
+
+When HR clicks:
+
+**Start Onboarding**
+
+open:
+
+# Enroll Employee in Onboarding
+
+Display:
+
+### Employee Information
+
+- Employee Name
+- Employee ID
+- Designation
+- Department
+- Branch
+- Joining Date
+- Employment Type
+- Reporting Manager
+
+### Select Onboarding Program
+
+Dropdown:
+
+```text
+General Employee Onboarding — 30 Days
+Engineering New Joiner — 60 Days
+Electrical Engineer — 90 Days
+Manager Onboarding — 60 Days
+Custom Program
+```
+
+### Start Date
+
+Date picker.
+
+### Expected Completion Date
+
+Automatically calculate based on program duration, but allow HR to modify it if permitted.
+
+### Enroll Employee
+
+When clicked, create a real **Employee Onboarding Instance**.
+
+---
+
+# 6. EMPLOYEE ONBOARDING INSTANCE
+
+Never modify the original onboarding program when assigning it to an employee.
+
+Create an employee-specific instance.
+
+Example:
+
+```text
+Employee:
+Rahul Sharma
+
+Program:
+Electrical Engineer — 90 Days
+
+Start Date:
+11-Nov-2026
+
+Expected Completion:
+09-Feb-2027
+
+Status:
+In Progress
+
+Progress:
+0%
+```
+
+The instance must contain:
+
+- Employee
+- Program
+- Start date
+- Expected completion
+- Current stage
+- Overall progress
+- Status
+- Assigned HR
+- Assigned manager
+- Assigned trainer
+- Completion date
+- Completion percentage
+
+---
+
+# 7. ONBOARDING PROGRAM BUILDER
+
+Admin/Super Admin must be able to create reusable onboarding programs.
+
+Example:
+
+# Electrical Engineer — New Joiner Program
+
+### Stage 1 — Pre-Joining
+
+- Aadhaar
+- PAN
+- Bank Proof
+- Educational Certificate
+- Experience Certificate
+- Appointment Letter
+- NDA
+
+### Stage 2 — Day 1
+
+- HR Induction
+- Company Introduction
+- Employee Handbook
+- HR Policies
+- Code of Conduct
+
+### Stage 3 — Day 2–7
+
+- Safety Training
+- Workplace Safety
+- ISO Training
+
+### Stage 4 — Technical Training
+
+- Electrical Equipment
+- Tool Handling
+- Technical Procedures
+
+### Stage 5 — Assessment
+
+- Safety Quiz
+- Technical Assessment
+- Practical Evaluation
+
+### Stage 6 — Certification
+
+- Electrical Safety Certificate
+
+### Stage 7 — Final
+
+- Final Onboarding Checklist
+- HR Approval
+
+---
+
+# 8. PROGRAM BUILDER FEATURES
+
+Admin should be able to:
+
+- Create program
+- Edit program
+- Duplicate program
+- Activate/deactivate program
+- Set duration
+- Add stages
+- Reorder stages
+- Add courses
+- Add training
+- Add documents
+- Add assessments
+- Add practical tasks
+- Add certifications
+- Add checklist requirements
+- Set prerequisites
+- Set mandatory/optional
+- Set deadlines
+- Assign trainers
+- Assign approvers
+
+Use drag-and-drop ordering where appropriate.
+
+---
+
+# 9. STAGE TYPES
+
+Support:
+
+- Pre-Joining
+- Day 1
+- Day 2
+- Day 3
+- Week 1
+- Week 2
+- Day 30
+- Day 60
+- Day 90
+- Custom Date
+- Custom Stage
+
+---
+
+# 10. REQUIREMENT TYPES
+
+Every onboarding program stage should support:
+
+- Document
+- Induction Task
+- Course
+- Video
+- Reading Material
+- Quiz
+- Assessment
+- Training Session
+- Practical Task
+- Manager Approval
+- Trainer Approval
+- Certification
+- Acknowledgement
+- Final Checklist
+
+---
+
+# 11. MANDATORY VS OPTIONAL
+
+Every requirement must have:
+
+**Mandatory / Optional**
+
+Example:
+
+```text
+Safety Training
+Mandatory ✓
+
+Advanced Excel
+Optional
+```
+
+Mandatory requirements affect onboarding completion.
+
+Optional requirements do not block onboarding completion.
+
+---
+
+# 12. PREREQUISITE ENGINE
+
+Every course, training, assessment, practical task and certification may have prerequisites.
+
+Example:
+
+```text
+HR Induction
+      ↓
+Safety Training
+      ↓
+Safety Quiz
+      ↓
+Technical Training
+      ↓
+Practical Training
+      ↓
+Technical Assessment
+      ↓
+Certification
+```
+
+If prerequisite is incomplete:
+
+**LOCKED**
+
+If prerequisite is complete:
+
+**AVAILABLE**
+
+The system must calculate this automatically.
+
+---
+
+# 13. EMPLOYEE ONBOARDING PAGE
+
+When HR opens an employee's onboarding profile, display:
+
+```text
+Rahul Sharma
+Electrical Engineer
+Engineering
+
+Overall Progress: 68%
+
+[Overview] [Documents] [Induction] [Training]
+[Courses] [Assessments] [Practical]
+[Certification] [Final Checklist]
+```
+
+---
+
+# 14. ONBOARDING OVERVIEW
+
+Display:
+
+- Overall progress
+- Current stage
+- Next action
+- Completed items
+- Pending items
+- Overdue items
+- Locked items
+- Upcoming deadlines
+- Training progress
+- Document progress
+- Assessment progress
+- Certification status
+
+Most importantly:
+
+# NEXT ACTION
+
+Example:
+
+**Complete Electrical Safety Training**
+
+[Continue]
+
+The employee should always know what to do next.
+
+---
+
+# 15. DOCUMENT CENTER INSIDE ONBOARDING
+
+The document system must be fully integrated into onboarding.
+
+Do NOT create a separate HR Document Vault application.
+
+Use:
+
+**Onboarding & LMS → Documents**
+
+The document system should support:
+
+- 13 default categories
+- Dynamic custom fields
+- AI OCR
+- Auto-fill
+- Camera scanning
+- Front/back upload
+- Verification
+- Versioning
+- Expiry
+- RBAC
+- Audit trail
+- Masking
+- Duplicate detection
+
+---
+
+# 16. DOCUMENT CATEGORIES
+
+Default categories:
+
+1. Aadhaar Card
+2. PAN Card
+3. Passport
+4. Driving Licence
+5. Voter ID
+6. Educational Certificates
+7. Experience Certificates
+8. Relieving Letter
+9. Appointment Letter
+10. Offer Letter
+11. Bank Documents & Cheque
+12. PF / UAN / ESI Documents
+13. Other Statutory / Employee Documents
+
+Allow Super Admin to add more categories.
+
+---
+
+# 17. DOCUMENT CATEGORY NAVIGATION
+
+Use a left category navigation.
+
+Example:
+
+```text
+DOCUMENT CATEGORIES
+
+1. Aadhaar Card
+2. PAN Card
+3. Passport
+4. Driving Licence
+5. Voter ID
+6. Educational Certificates
+7. Experience Certificates
+8. Relieving Letter
+9. Appointment Letter
+10. Offer Letter
+11. Bank Documents & Cheque
+12. PF / UAN / ESI
+13. Other Documents
+```
+
+Selecting a category must load its specific fields and upload requirements.
+
+---
+
+# 18. DYNAMIC DOCUMENT FIELDS
+
+Each category must support:
+
+**+ Add Field**
+
+Admin can create:
+
+- Text
+- Number
+- Date
+- Dropdown
+- Radio
+- Checkbox
+- Textarea
+- Email
+- Phone
+- Currency
+- File
+- Multi-select
+
+Configuration:
+
+- Field name
+- Label
+- Required
+- Placeholder
+- Help text
+- Validation
+- Minimum length
+- Maximum length
+- Regex
+- Masking
+- OCR enabled
+- Employee editable
+- HR editable
+- Display order
+- Active/inactive
+
+A custom field must remain isolated to the category unless Admin chooses to apply it elsewhere.
+
+---
+
+# 19. EXAMPLE — AADHAAR
+
+Display:
+
+- 12-Digit Aadhaar Number
+- Full Name
+- Date of Birth
+- Gender
+- Address
+
+Dynamic fields:
+
+- Enrolment ID
+- UIDAI Registered Mobile Number
+
+---
+
+# 20. AI DOCUMENT ANALYSIS
+
+Include:
+
+# AI Document Analysis & OCR Auto-Fill
+
+Button:
+
+**AI Analyze & Auto-Fill**
+
+Workflow:
+
+```text
+Upload
+↓
+Validate
+↓
+Detect Document
+↓
+OCR / AI Analysis
+↓
+Extract Fields
+↓
+Check Category
+↓
+Confidence Score
+↓
+Show Results
+↓
+Employee/HR Confirmation
+↓
+Save
+```
+
+Never automatically overwrite employee data without confirmation.
+
+---
+
+# 21. OCR CONFIDENCE
+
+For each extracted field display confidence.
+
+Example:
+
+```text
+Full Name
+Rahul Sharma
+98%
+
+Aadhaar
+XXXX XXXX 1234
+99%
+
+DOB
+12-06-1994
+94%
+
+Address
+Bengaluru
+82%
+```
+
+Low-confidence values require manual confirmation.
+
+---
+
+# 22. CATEGORY MISMATCH
+
+If Aadhaar is selected but PAN is uploaded:
+
+Show:
+
+**Possible Document Category Mismatch**
+
+Options:
+
+- Change Category
+- Analyze Again
+- Continue Anyway
+- Cancel
+
+---
+
+# 23. CAMERA SCANNING
+
+Support:
+
+**Scan with Camera**
+
+and:
+
+**Upload File**
+
+Support:
+
+- JPG
+- JPEG
+- PNG
+- PDF
+
+Camera functions:
+
+- Capture
+- Retake
+- Crop
+- Rotate
+- Preview
+- Confirm
+
+For two-sided documents:
+
+- Front Side
+- Back Side
+
+Do not allow final upload when a mandatory side is missing.
+
+---
+
+# 24. DOCUMENT VALIDATION
+
+Before saving:
+
+Check:
+
+- File type
+- File size
+- File integrity
+- Required fields
+- Front/back requirement
+- Category
+- Duplicate document
+- Expiry
+
+Final button:
+
+**Validate & Upload to Vault**
+
+---
+
+# 25. DOCUMENT STATUS
+
+Support:
+
+- Not Uploaded
+- Uploaded
+- Under Review
+- Verified
+- Rejected
+- Correction Required
+- Expired
+- Archived
+
+---
+
+# 26. DOCUMENT VERIFICATION
+
+HR/Admin can:
+
+- View
+- Download
+- Verify
+- Reject
+- Request Correction
+- Replace
+- Archive
+
+Rejection requires a reason.
+
+---
+
+# 27. DOCUMENT VERSIONING
+
+Never silently overwrite documents.
+
+Example:
+
+```text
+Aadhaar
+
+Version 1
+Rejected
+
+Version 2
+Verified
+```
+
+Store:
+
+- Version
+- Uploaded by
+- Date
+- Status
+- Reviewer
+- Review date
+- Rejection reason
+
+---
+
+# 28. DOCUMENT EXPIRY
+
+For applicable documents:
+
+- Issue Date
+- Expiry Date
+
+Automatically show:
+
+- Valid
+- Expiring Soon
+- Expired
+
+Generate notifications for expiring documents.
+
+---
+
+# 29. DOCUMENT COMPLETION
+
+Document requirement is complete when configured conditions are satisfied.
+
+Example:
+
+```text
+Aadhaar Uploaded
++
+HR Verified
+=
+Aadhaar Requirement Completed
+```
+
+This must automatically update the onboarding progress.
+
+---
+
+# 30. INDUCTION MODULE
+
+Create a functional Induction module.
+
+Admin can create induction items:
+
+- Company Introduction
+- HR Orientation
+- Policy Orientation
+- Code of Conduct
+- Safety Orientation
+- Department Introduction
+- Workplace Tour
+- Manager Introduction
+
+Each induction item can have:
+
+- Title
+- Description
+- Video
+- Documents
+- Presentation
+- Trainer
+- Date
+- Duration
+- Mandatory/Optional
+- Attendance
+- Acknowledgement
+- Completion rule
+
+---
+
+# 31. COURSE LIBRARY
+
+Create a fully functional Course Library.
+
+Admin can:
+
+- Create course
+- Edit course
+- Duplicate course
+- Archive course
+- Publish/unpublish
+- Assign categories
+- Add thumbnail
+- Add description
+- Set duration
+- Set difficulty
+- Set mandatory/optional
+- Add prerequisites
+- Add trainer
+- Add certification
+- Add completion rules
+
+---
+
+# 32. COURSE CONTENT
+
+Each course can contain:
+
+### Video
+
+Upload video.
+
+Support:
+
+- MP4
+- WebM
+- Other configured supported formats
+
+Store video securely.
+
+Track:
+
+- Start
+- Progress
+- Completion
+- Watch percentage
+- Last position
+
+If Admin configures:
+
+**Must watch 90%**
+
+the course cannot be marked complete until 90% is reached.
+
+---
+
+# 33. DOCUMENT LEARNING MATERIAL
+
+Courses can contain:
+
+- PDF
+- DOC
+- PPT
+- XLS
+- Images
+- External learning resources where permitted
+
+Track whether mandatory materials were opened/completed.
+
+---
+
+# 34. COURSE SECTIONS
+
+Example:
+
+```text
+Electrical Safety Training
+
+1. Introduction
+   Video ✓
+
+2. Electrical Hazards
+   Video ✓
+   PDF ✓
+
+3. PPE Requirements
+   Video ✓
+   Document ✓
+
+4. Safety Procedures
+   Video ○
+
+5. Safety Quiz
+   🔒
+```
+
+The quiz unlocks only after required content is completed.
+
+---
+
+# 35. TRAINING MODULE
+
+Create a functional Training module.
+
+Training can be:
+
+- Online
+- Classroom
+- Live
+- Practical
+- Workshop
+- Webinar
+- External
+
+Training session fields:
+
+- Training title
+- Trainer
+- Date
+- Start time
+- End time
+- Location
+- Meeting link
+- Capacity
+- Department
+- Mandatory/optional
+- Attendance requirement
+- Passing requirement
+
+---
+
+# 36. TRAINER MANAGEMENT
+
+Admin can create trainers.
+
+Trainer profile:
+
+- Name
+- Employee ID
+- Department
+- Expertise
+- Certifications
+- Contact
+- Assigned courses
+
+Trainer can:
+
+- View assigned trainees
+- Mark attendance
+- Evaluate practical work
+- Enter scores
+- Approve training
+- Add comments
+
+---
+
+# 37. AUTOMATIC TRAINING ASSIGNMENT
+
+When an employee is enrolled in an onboarding program, all configured mandatory training should automatically become assignments.
+
+Example:
+
+```text
+Employee:
+Rahul Sharma
+
+Assigned Training:
+
+✓ HR Induction
+○ Safety Training
+🔒 Technical Training
+🔒 Practical Training
+```
+
+Locked training becomes available automatically when prerequisites are completed.
+
+---
+
+# 38. EMPLOYEE TRAINING EXPERIENCE
+
+Employee sees:
+
+# My Learning
+
+```text
+Overall Learning Progress
+64%
+
+Completed
+6
+
+In Progress
+1
+
+Pending
+4
+```
+
+Show:
+
+### Continue Learning
+
+**Electrical Safety Training**
+
+[Continue]
+
+---
+
+# 39. TRAINING COMPLETION ENGINE
+
+When training is completed:
+
+Automatically:
+
+1. Mark completed
+2. Store completion date
+3. Store attendance
+4. Store trainer
+5. Store score
+6. Update progress
+7. Complete checklist requirement
+8. Evaluate prerequisites
+9. Unlock next requirement
+10. Update dashboard
+11. Generate notification
+12. Check certification eligibility
+13. Check final checklist status
+
+---
+
+# 40. QUIZ SYSTEM
+
+Create a functional quiz builder.
+
+Admin can add:
+
+- Multiple choice
+- Multiple select
+- True/false
+- Short answer
+
+Configure:
+
+- Passing score
+- Time limit
+- Attempts
+- Random questions
+- Question bank
+- Correct answers
+- Explanation
+
+---
+
+# 41. QUIZ COMPLETION
+
+Example:
+
+Passing score:
+
+**80%**
+
+Employee scores:
+
+**86%**
+
+Status:
+
+**PASSED**
+
+Next requirement unlocks automatically.
+
+If score is below passing:
+
+**FAILED**
+
+If retakes are enabled:
+
+**Retake Quiz**
+
+---
+
+# 42. ASSESSMENT MODULE
+
+Support larger assessments.
+
+Assessment may include:
+
+- MCQ
+- Written
+- Technical
+- Practical
+- Trainer evaluation
+
+Store:
+
+- Score
+- Attempt
+- Reviewer
+- Comments
+- Pass/fail
+- Date
+
+---
+
+# 43. PRACTICAL TRAINING
+
+Practical training must be a real workflow.
+
+Example:
+
+### Electrical Equipment Practical
+
+Employee:
+
+**Submit Practical**
+
+Can upload:
+
+- Images
+- Videos
+- Documents
+- Notes
+
+Trainer sees submission and can:
+
+- Approve
+- Reject
+- Request correction
+- Score
+- Comment
+
+Only after trainer approval:
+
+**Practical Training = Completed**
+
+---
+
+# 44. MANAGER APPROVAL
+
+Certain onboarding stages may require manager approval.
+
+Manager can:
+
+- Review progress
+- Review documents
+- Review training
+- Add comments
+- Approve
+- Request correction
+
+Manager approval must be configurable per program.
+
+---
+
+# 45. CERTIFICATION MODULE
+
+Certification becomes available only when all configured requirements are complete.
+
+Example:
+
+```text
+Safety Training ✓
+Safety Quiz ✓
+Technical Training ✓
+Technical Assessment ✓
+Practical Training ✓
+Trainer Approval ✓
+```
+
+Then:
+
+**Generate Certificate**
+
+Certificate should include:
+
+- Employee name
+- Employee ID
+- Course/training
+- Certification name
+- Date
+- Certificate number
+- Validity
+- Trainer/authority
+- Organization name
+- Digital verification ID where configured
+
+---
+
+# 46. CERTIFICATE STATUS
+
+Support:
+
+- Not Eligible
+- Eligible
+- Pending Approval
+- Issued
+- Expiring
+- Expired
+- Revoked
+
+---
+
+# 47. AUTOMATIC CERTIFICATION TRIGGER
+
+When the last required requirement is completed:
+
+Automatically change:
+
+**Certification → Eligible**
+
+Notify HR/trainer if approval is required.
+
+After approval:
+
+**Generate Certificate**
+
+Then mark:
+
+**Certification Completed**
+
+---
+
+# 48. ONBOARDING CHECKLIST SYSTEM
+
+The checklist must NOT be a static list.
+
+It must be generated from the actual onboarding program.
+
+Use two levels:
+
+## Stage Checklist
+
+Used throughout onboarding.
+
+## Final Onboarding Checklist
+
+Activated when all mandatory onboarding requirements are complete.
+
+---
+
+# 49. STAGE CHECKLIST
+
+Example:
+
+### DAY 1 CHECKLIST
+
+```text
+✓ Employee profile completed
+✓ Aadhaar verified
+✓ PAN verified
+✓ HR induction completed
+✓ Employee handbook acknowledged
+
+5 / 5 Completed
+```
+
+Automatically mark:
+
+**DAY 1 COMPLETED**
+
+---
+
+# 50. TRAINING CHECKLIST
+
+Example:
+
+```text
+TRAINING CHECKLIST
+
+✓ Company Orientation
+✓ HR Policy Training
+✓ Safety Training
+○ Technical Equipment Training
+○ Practical Training
+
+3 / 5 Completed
+```
+
+---
+
+# 51. FINAL CHECKLIST ACTIVATION
+
+The Final Checklist becomes active only when all configured mandatory requirements are complete.
+
+Evaluate:
+
+```text
+Documents              ✓
+Induction              ✓
+Courses                ✓
+Training               ✓
+Quizzes                ✓
+Assessments            ✓
+Practical Training     ✓
+Trainer Approval       ✓
+Manager Approval       ✓
+Certification          ✓
+```
+
+Then show:
+
+# READY FOR FINAL HR REVIEW
+
+---
+
+# 52. FINAL ONBOARDING CHECKLIST
+
+Example:
+
+### Employee Documents
+
+- ✓ Aadhaar
+- ✓ PAN
+- ✓ Bank Details
+- ✓ Educational Certificate
+- ✓ Experience Certificate
+
+### Induction
+
+- ✓ HR Induction
+- ✓ Company Policy
+- ✓ Employee Handbook
+- ✓ Code of Conduct
+
+### Training
+
+- ✓ Safety Training
+- ✓ Technical Training
+- ✓ Equipment Training
+
+### Assessments
+
+- ✓ Safety Quiz
+- ✓ Technical Assessment
+- ✓ Practical Assessment
+
+### Certification
+
+- ✓ Electrical Safety Certificate
+
+### Approvals
+
+- ✓ Trainer Approval
+- ✓ Manager Approval
+- ○ HR Final Approval
+
+---
+
+# 53. FINAL HR REVIEW
+
+When ready, notify HR:
+
+> Rahul Sharma has completed all mandatory onboarding requirements and is ready for final HR review.
+
+HR opens:
+
+**Review Onboarding**
+
+Show:
+
+- Documents
+- Training
+- Courses
+- Assessments
+- Practical
+- Certification
+- Approvals
+- Timeline
+- Audit trail
+
+Buttons:
+
+**Approve Onboarding**
+
+**Request Correction**
+
+**Reject**
+
+---
+
+# 54. ONBOARDING COMPLETION
+
+When HR clicks:
+
+**Approve Onboarding**
+
+mark:
+
+# ONBOARDING COMPLETED ✓
+
+Store:
+
+- Completion date
+- Completed by
+- Program
+- Employee
+- Final progress
+- Final checklist
+- Certificates
+
+Then automatically trigger configured next HR workflow, such as:
+
+**Probation Tracking**
+
+---
+
+# 55. EMPLOYEE VIEW
+
+Employees should see a simple guided experience.
+
+### My Onboarding
+
+```text
+Rahul Sharma
+Electrical Engineer
+
+Overall Progress
+78%
+
+✓ Documents
+✓ HR Induction
+✓ Company Orientation
+✓ Safety Training
+✓ Safety Quiz
+▶ Technical Training
+🔒 Practical Assessment
+🔒 Certification
+🔒 Final Review
+```
+
+Always show:
+
+# NEXT ACTION
+
+Example:
+
+**Complete Technical Training**
+
+[Continue]
+
+After completion:
+
+**Next: Practical Assessment**
+
+The employee should never need to search through multiple menus to find the next task.
+
+---
+
+# 56. ADMIN EMPLOYEE PROGRESS
+
+Admin should see:
+
+```text
+Employee:
+Rahul Sharma
+
+Program:
+Electrical Engineer
+
+Progress:
+78%
+
+Documents:
+100%
+
+Induction:
+100%
+
+Training:
+80%
+
+Assessments:
+75%
+
+Practical:
+50%
+
+Certification:
+Locked
+
+Final Checklist:
+Locked
+```
+
+---
+
+# 57. ONBOARDING TIMELINE
+
+Create a chronological timeline.
+
+Example:
+
+```text
+11-Nov-2026
+✓ Employee enrolled
+
+11-Nov-2026
+✓ Aadhaar uploaded
+
+11-Nov-2026
+✓ Aadhaar verified
+
+12-Nov-2026
+✓ HR induction completed
+
+13-Nov-2026
+✓ Safety Training completed
+
+14-Nov-2026
+✓ Safety Quiz passed
+
+15-Nov-2026
+▶ Technical Training started
+```
+
+---
+
+# 58. NOTIFICATIONS
+
+Generate notifications based on actual events.
+
+Examples:
+
+### Employee
+
+> Your Safety Training is now available.
+
+> Your Technical Assessment is ready.
+
+> Your Aadhaar document requires correction.
+
+### HR
+
+> Rahul Sharma completed all mandatory training.
+
+> Rahul Sharma is ready for final onboarding review.
+
+### Trainer
+
+> Rahul Sharma submitted Practical Training for review.
+
+### Manager
+
+> Rahul Sharma's onboarding requires your approval.
+
+---
+
+# 59. AUTOMATIC REMINDERS
+
+Support reminders for:
+
+- Pending documents
+- Pending training
+- Upcoming training
+- Overdue training
+- Pending assessment
+- Failed assessment
+- Certification expiry
+- Final HR approval
+
+---
+
+# 60. OVERDUE LOGIC
+
+Every requirement may have a deadline.
+
+If deadline passes:
+
+Status:
+
+**OVERDUE**
+
+Notify:
+
+- Employee
+- HR
+- Manager where configured
+
+Do not automatically mark it complete.
+
+---
+
+# 61. ONBOARDING PROGRESS CALCULATION
+
+Progress must be calculated from actual requirements.
+
+Example:
+
+10 mandatory requirements.
+
+7 completed.
+
+Progress:
+
+**70%**
+
+Do not include optional requirements unless Admin configures them to affect progress.
+
+---
+
+# 62. EVENT-DRIVEN COMPLETION ENGINE
+
+Every completion must trigger a workflow evaluation.
+
+Supported events:
+
+```text
+EMPLOYEE_ENROLLED
+DOCUMENT_UPLOADED
+DOCUMENT_VERIFIED
+INDUCTION_COMPLETED
+COURSE_STARTED
+COURSE_COMPLETED
+VIDEO_COMPLETED
+DOCUMENT_MATERIAL_COMPLETED
+QUIZ_PASSED
+QUIZ_FAILED
+ASSESSMENT_PASSED
+ASSESSMENT_FAILED
+PRACTICAL_SUBMITTED
+PRACTICAL_APPROVED
+TRAINING_COMPLETED
+TRAINER_APPROVED
+MANAGER_APPROVED
+CERTIFICATE_ISSUED
+```
+
+After every event:
+
+```text
+Save event
+↓
+Recalculate progress
+↓
+Evaluate prerequisites
+↓
+Unlock eligible requirements
+↓
+Update checklist
+↓
+Update stage
+↓
+Update dashboard
+↓
+Generate notification
+↓
+Check certification eligibility
+↓
+Check final checklist eligibility
+↓
+Check onboarding completion
+```
+
+---
+
+# 63. NO MANUAL REFRESH
+
+Where possible, changes should appear immediately.
+
+For example:
+
+Employee completes Safety Training.
+
+Admin dashboard should immediately show:
+
+**Safety Training — Completed**
+
+and:
+
+**Technical Training — Unlocked**
+
+without requiring manual data entry.
+
+---
+
+# 64. RBAC / SUPER ADMIN PERMISSIONS
+
+Integrate with the existing Super Admin permission system.
+
+Permissions must be individual ON/OFF controls.
+
+Examples:
+
+### HR
+
+- View onboarding
+- Create programs
+- Enroll employees
+- View documents
+- Verify documents
+- Assign training
+- View training
+- Manage courses
+- Manage assessments
+- Approve certification
+- Final onboarding approval
+
+### Manager
+
+- View assigned employees
+- View onboarding progress
+- Approve assigned stages
+- View permitted documents
+- Approve manager checklist
+
+### Trainer
+
+- View assigned trainees
+- Mark attendance
+- Evaluate training
+- Evaluate practical
+- Approve training
+
+### Employee
+
+- View own onboarding
+- Upload own documents
+- View own courses
+- Complete training
+- Take assessments
+- Submit practical work
+- View certificates
+- View own checklist
+
+Every permission must be enforced at the backend/database level as well as the UI.
+
+---
+
+# 65. DOCUMENT SECURITY
+
+Sensitive documents must support:
+
+- Encryption where appropriate
+- Access control
+- Field-level permissions
+- Masking
+- Secure download
+- Audit logs
+- No sensitive data in client-side logs
+
+Mask:
+
+### Aadhaar
+
+`XXXX XXXX 1234`
+
+### PAN
+
+`ABCPS****F`
+
+### Bank Account
+
+`********7857`
+
+Authorized users may reveal full values according to permission.
+
+---
+
+# 66. AUDIT LOG
+
+Record:
+
+- Who created
+- Who enrolled
+- Who uploaded
+- Who viewed
+- Who downloaded
+- Who verified
+- Who rejected
+- Who modified
+- Who completed training
+- Who passed assessment
+- Who approved
+- Who issued certificate
+- Who completed onboarding
+- Date/time
+- Action
+
+---
+
+# 67. SEARCH AND FILTER
+
+Admin should be able to search/filter onboarding by:
+
+- Employee
+- Employee ID
+- Department
+- Designation
+- Branch
+- Program
+- Status
+- Progress
+- Trainer
+- Manager
+- Start date
+- Completion date
+- Overdue
+- Certification
+- Final review
+
+---
+
+# 68. REPORTS
+
+Create reports:
+
+### Onboarding Report
+
+- Employee
+- Program
+- Start date
+- Expected completion
+- Progress
+- Status
+
+### Training Report
+
+- Course
+- Employee
+- Trainer
+- Completion
+- Score
+
+### Assessment Report
+
+- Assessment
+- Employee
+- Score
+- Pass/fail
+- Attempts
+
+### Certification Report
+
+- Certificate
+- Employee
+- Issue date
+- Expiry
+- Status
+
+### Document Report
+
+- Employee
+- Category
+- Status
+- Verification
+- Expiry
+
+---
+
+# 69. COURSE LIBRARY MUST BE FUNCTIONAL
+
+The Course Library is not just a list of courses.
+
+Admin must be able to:
+
+1. Create course.
+2. Add sections.
+3. Upload videos.
+4. Upload PDFs/documents.
+5. Add quizzes.
+6. Add assessments.
+7. Set completion rules.
+8. Set prerequisites.
+9. Publish course.
+10. Assign course to program.
+11. Assign course directly to employees.
+12. Track completion.
+13. View scores.
+14. View learner progress.
+
+Every action must persist.
+
+---
+
+# 70. TRAINING LIBRARY MUST BE FUNCTIONAL
+
+Admin must be able to:
+
+- Create training
+- Assign trainer
+- Set date/time
+- Set location
+- Add employees
+- Mark attendance
+- Upload training material
+- Track attendance
+- Mark completion
+- Add score
+- Add comments
+- Approve completion
+
+---
+
+# 71. DIRECT TRAINING ASSIGNMENT
+
+Admin should also be able to assign a course/training directly to an employee outside an onboarding program.
+
+Example:
+
+**Assign Training**
+
+```text
+Employee:
+Rahul Sharma
+
+Training:
+Advanced Electrical Safety
+
+Due Date:
+30-Nov-2026
+
+Mandatory:
+Yes
+
+[Assign]
+```
+
+This assignment must appear in the employee's Learning Dashboard.
+
+---
+
+# 72. ONBOARDING PROGRAM VS DIRECT ASSIGNMENT
+
+Clearly distinguish:
+
+### Program Assignment
+
+Automatically generated from onboarding program.
+
+### Direct Assignment
+
+Manually assigned by HR/Admin.
+
+Both must appear in the employee's learning dashboard but remain distinguishable.
+
+---
+
+# 73. CHECKLIST AUTOMATION
+
+Never make HR manually tick:
+
+**Aadhaar Verified**
+
+if the actual document record is already verified.
+
+Never make HR manually tick:
+
+**Safety Training Completed**
+
+if the training record is already completed.
+
+Never make HR manually tick:
+
+**Quiz Passed**
+
+if the assessment record shows a passing score.
+
+The checklist must read actual system data.
+
+---
+
+# 74. FINAL CHECKLIST IS DYNAMIC
+
+The Final Checklist must be generated from:
+
+- Program requirements
+- Document requirements
+- Course requirements
+- Training requirements
+- Assessment requirements
+- Practical requirements
+- Certification requirements
+- Approval requirements
+
+It must not be hardcoded.
+
+---
+
+# 75. COMPLETE WORKFLOW EXAMPLE
+
+Implement this exact example as a reference workflow.
+
+Employee:
+
+**Rahul Sharma**
+
+Designation:
+
+**Electrical Engineer**
+
+Program:
+
+**Electrical Engineer — 30-Day Onboarding**
+
+### Step 1
+
+HR creates employee.
+
+### Step 2
+
+HR clicks:
+
+**Start Onboarding**
+
+### Step 3
+
+HR selects:
+
+**Electrical Engineer — 30-Day Onboarding**
+
+### Step 4
+
+System creates onboarding instance.
+
+### Step 5
+
+System automatically creates:
+
+```text
+Documents
+Aadhaar
+PAN
+Bank
+Educational Certificate
+
+Induction
+HR Orientation
+Company Policy
+
+Training
+Safety Training
+Electrical Equipment
+
+Assessment
+Safety Quiz
+Technical Assessment
+
+Practical
+Equipment Practical
+
+Certification
+Electrical Safety Certificate
+
+Final
+Final Onboarding Checklist
+```
+
+### Step 6
+
+Employee uploads Aadhaar.
+
+### Step 7
+
+AI extracts Aadhaar information.
+
+### Step 8
+
+Employee confirms information.
+
+### Step 9
+
+HR verifies Aadhaar.
+
+Checklist automatically updates:
+
+**✓ Aadhaar Verified**
+
+### Step 10
+
+Employee completes HR Induction.
+
+Checklist:
+
+**✓ HR Induction**
+
+### Step 11
+
+Safety Training unlocks.
+
+### Step 12
+
+Employee watches required videos and documents.
+
+### Step 13
+
+Safety Quiz unlocks.
+
+### Step 14
+
+Employee passes quiz.
+
+### Step 15
+
+Technical Training unlocks.
+
+### Step 16
+
+Employee completes Technical Training.
+
+### Step 17
+
+Practical Training unlocks.
+
+### Step 18
+
+Employee submits practical work.
+
+### Step 19
+
+Trainer reviews and approves.
+
+### Step 20
+
+Technical Assessment unlocks.
+
+### Step 21
+
+Employee passes assessment.
+
+### Step 22
+
+Certification becomes:
+
+**ELIGIBLE**
+
+### Step 23
+
+Certificate is generated.
+
+### Step 24
+
+All mandatory requirements become complete.
+
+System automatically changes:
+
+**Final Checklist → Ready for HR Review**
+
+### Step 25
+
+HR reviews everything.
+
+### Step 26
+
+HR clicks:
+
+**Approve Onboarding**
+
+### Step 27
+
+System changes employee onboarding status:
+
+# COMPLETED ✓
+
+---
+
+# 76. FINAL STATUS ENGINE
+
+Employee onboarding status must support:
+
+```text
+Not Started
+Enrolled
+In Progress
+Blocked
+On Hold
+Overdue
+Ready for Review
+Correction Required
+Completed
+Cancelled
+```
+
+---
+
+# 77. EMPLOYEE STATUS EXAMPLE
+
+```text
+Rahul Sharma
+
+Onboarding:
+IN PROGRESS
+
+Progress:
+82%
+
+Current Stage:
+Technical Assessment
+
+Next Action:
+Complete Technical Assessment
+
+Documents:
+100%
+
+Training:
+100%
+
+Assessment:
+75%
+
+Certification:
+Locked
+
+Final Checklist:
+Locked
+```
+
+---
+
+# 78. FINAL COMPLETION CONDITION
+
+An employee may only become:
+
+# ONBOARDING COMPLETED
+
+when ALL mandatory conditions configured in the onboarding program are satisfied.
+
+For example:
+
+```text
+Required Documents        ✓
+Induction                  ✓
+Mandatory Courses          ✓
+Mandatory Training         ✓
+Required Videos            ✓
+Required Materials         ✓
+Quizzes                    ✓
+Assessments                ✓
+Practical Training         ✓
+Trainer Approval           ✓
+Manager Approval           ✓
+Certification              ✓
+Final Checklist            ✓
+HR Final Approval          ✓
+```
+
+No hardcoded completion.
+
+No fake progress.
+
+No manually manipulated status.
+
+---
+
+# 79. DATA MODEL REQUIREMENT
+
+Use a proper relational data model.
+
+At minimum support entities/tables for:
+
+```text
+employees
+onboarding_programs
+onboarding_stages
+onboarding_requirements
+employee_onboarding
+employee_onboarding_requirements
+
+document_categories
+document_fields
+employee_documents
+document_versions
+document_reviews
+
+induction_programs
+induction_items
+employee_induction
+
+courses
+course_sections
+course_content
+course_enrollments
+course_progress
+
+trainings
+training_sessions
+training_assignments
+training_attendance
+
+quizzes
+quiz_questions
+quiz_attempts
+
+assessments
+assessment_attempts
+
+practical_training
+practical_submissions
+practical_reviews
+
+certifications
+employee_certifications
+
+checklist_templates
+checklist_items
+employee_checklists
+
+trainers
+manager_approvals
+
+notifications
+audit_logs
+```
+
+Use relationships between these entities.
+
+Do not duplicate employee information unnecessarily.
+
+---
+
+# 80. DATA RELATIONSHIP
+
+The core relationship should be:
+
+```text
+EMPLOYEE
+   ↓
+EMPLOYEE ONBOARDING
+   ↓
+ONBOARDING PROGRAM
+   ↓
+STAGES
+   ↓
+REQUIREMENTS
+   ↓
+EMPLOYEE REQUIREMENTS
+   ├── Documents
+   ├── Induction
+   ├── Courses
+   ├── Training
+   ├── Assessments
+   ├── Practical
+   ├── Certification
+   └── Approvals
+   ↓
+FINAL CHECKLIST
+   ↓
+HR APPROVAL
+   ↓
+ONBOARDING COMPLETED
+```
+
+---
+
+# 81. IMPORTANT IMPLEMENTATION RULE
+
+Every visible button must perform its actual function.
+
+Examples:
+
+**Enroll Employee**
+→ Create real onboarding instance.
+
+**Assign Training**
+→ Create real training assignment.
+
+**Upload Video**
+→ Store real video record/file.
+
+**Complete Training**
+→ Create completion record.
+
+**Pass Quiz**
+→ Store attempt and score.
+
+**Verify Document**
+→ Update document status.
+
+**Approve Practical**
+→ Update practical requirement.
+
+**Generate Certificate**
+→ Create certificate record.
+
+**Final Approval**
+→ Complete onboarding.
+
+No UI-only interactions.
+
+---
+
+# 82. RESPONSIVE UI
+
+The system must work properly on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile where appropriate
+
+Maintain usability of:
+
+- Side navigation
+- Tables
+- Course player
+- Document uploader
+- Checklist
+- Training interface
+- Assessment interface
+
+---
+
+# 83. ERROR HANDLING
+
+Every operation must provide clear feedback.
+
+Examples:
+
+Success:
+
+**Training assigned successfully.**
+
+Error:
+
+**Unable to assign training. Please check the employee and training details.**
+
+Validation:
+
+**Please complete all required fields.**
+
+Document:
+
+**The uploaded document does not match the selected category.**
+
+Permission:
+
+**You do not have permission to perform this action.**
+
+---
+
+# 84. FINAL USER EXPERIENCE
+
+The entire module should feel like one continuous journey.
+
+For HR:
+
+```text
+Create Employee
+      ↓
+Start Onboarding
+      ↓
+Select Program
+      ↓
+Monitor Progress
+      ↓
+Review Exceptions
+      ↓
+Final HR Approval
+```
+
+For Employee:
+
+```text
+My Onboarding
+      ↓
+Complete Documents
+      ↓
+Complete Induction
+      ↓
+Complete Training
+      ↓
+Take Assessment
+      ↓
+Complete Practical
+      ↓
+Receive Certification
+      ↓
+Onboarding Completed
+```
+
+For Trainer:
+
+```text
+Assigned Trainees
+      ↓
+Training
+      ↓
+Attendance
+      ↓
+Evaluation
+      ↓
+Practical Review
+      ↓
+Approval
+```
+
+For Manager:
+
+```text
+Assigned Employees
+      ↓
+Review Progress
+      ↓
+Manager Approval
+```
+
+---
+
+# 85. FINAL ARCHITECTURE
+
+The final Onboarding & LMS architecture must be:
+
+```text
+                    ZKC INDIA HRMS
+                           │
+                    PEOPLE & TALENT
+                           │
+                     ONBOARDING & LMS
+                           │
+        ┌──────────────────┼──────────────────┐
+        │                  │                  │
+    ONBOARDING          DOCUMENTS         INDUCTION
+    PROGRAMS                │                  │
+        │              OCR / AI                │
+        │              VERIFY                  │
+        │                  │                  │
+        └──────────────────┼──────────────────┘
+                           │
+                        TRAINING
+                           │
+                     COURSE LIBRARY
+                           │
+                  VIDEOS / DOCUMENTS
+                           │
+                         QUIZ
+                           │
+                      ASSESSMENT
+                           │
+                    PRACTICAL TRAINING
+                           │
+                    TRAINER APPROVAL
+                           │
+                    MANAGER APPROVAL
+                           │
+                     CERTIFICATION
+                           │
+                  FINAL CHECKLIST
+                           │
+                    HR FINAL REVIEW
+                           │
+                  ONBOARDING COMPLETED
+                           │
+                   PROBATION TRACKING
+```
+
+---
+
+# 86. MOST IMPORTANT RULE
+
+DO NOT BUILD:
+
+```text
+Documents = separate system
+Training = separate system
+Courses = separate system
+Assessment = separate system
+Certification = separate system
+Checklist = separate system
+```
+
+Build:
+
+```text
+ONE CONNECTED ONBOARDING ENGINE
+```
+
+where every module contributes to the same employee onboarding instance.
+
+The employee's completion of one activity must automatically affect the next activity.
+
+---
+
+# 87. FINAL ACCEPTANCE TEST
+
+Before considering this module complete, test the complete workflow using a test employee.
+
+Create:
+
+**Rahul Sharma — Electrical Engineer**
+
+Enroll him in:
+
+**Electrical Engineer — 30-Day Onboarding**
+
+Then verify that the system can actually perform:
+
+1. Create employee
+2. Enroll employee
+3. Automatically generate requirements
+4. Upload Aadhaar
+5. Run OCR
+6. Verify Aadhaar
+7. Complete induction
+8. Unlock Safety Training
+9. Complete video
+10. Complete reading material
+11. Unlock quiz
+12. Pass quiz
+13. Unlock Technical Training
+14. Complete Technical Training
+15. Unlock Practical Training
+16. Submit practical work
+17. Trainer approves
+18. Unlock Technical Assessment
+19. Pass assessment
+20. Make certification eligible
+21. Generate certificate
+22. Automatically complete applicable checklist items
+23. Activate Final Onboarding Checklist
+24. Send HR notification
+25. HR reviews
+26. HR approves
+27. Mark onboarding COMPLETED
+28. Store complete audit trail
+
+If any of these steps only changes the UI without creating/updating the correct persistent record, the implementation is NOT complete.
+
+# FINAL GOAL
+
+Create a truly functional enterprise onboarding and LMS platform where:
+
+**HR enrolls the employee once → the system automatically manages the entire onboarding journey → the employee follows the next available task → training completion unlocks the next requirement → documents and assessments automatically update the checklist → certification is generated after eligibility → the final checklist appears automatically → HR gives final approval → onboarding is completed.**
+
+The system must be **functional, connected, persistent, permission-controlled, auditable, and production-ready**, not just visually similar to the reference screens.

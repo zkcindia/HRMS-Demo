@@ -1,0 +1,2492 @@
+# ZKC INDIA ENTERPRISE HRMS
+## Complete Enterprise HRMS — A–Z Master Build Specification
+
+Build a complete, professional, enterprise-grade Human Resource Management System named:
+
+**ZKC INDIA ENTERPRISE HRMS**
+
+This must be a REAL FUNCTIONAL HRMS application.
+
+It must NOT be:
+
+- a static dashboard
+- a UI-only prototype
+- a collection of disconnected pages
+- fake-data-only application
+- hardcoded workflow
+- fake CRUD
+- fake payroll
+- fake employee lifecycle
+
+Every major module must use real shared data, real state transitions, persistence, validation, RBAC and cross-module relationships.
+
+---
+
+# 1. CORE DEVELOPMENT PRINCIPLE
+
+Build the system around ONE canonical employee identity.
+
+Every employee must have exactly one permanent:
+
+```text
+employeeId
+```
+
+Example:
+
+```text
+EMP-1001
+```
+
+This same employeeId must be used throughout:
+
+```text
+Recruitment
+↓
+Onboarding
+↓
+Documents
+↓
+Provisioning
+↓
+Employee Master
+↓
+Employee Mapping
+↓
+Employee 360
+↓
+Attendance
+↓
+Leave
+↓
+Payroll
+↓
+Assets
+↓
+Training
+↓
+Performance
+↓
+Promotion
+↓
+Salary Revision
+↓
+Exit
+↓
+Full & Final
+↓
+Reports
+↓
+Audit
+```
+
+Never create duplicate employee identities for different modules.
+
+Do NOT use employee name as the primary relationship key.
+
+Do NOT use array index as employee identity.
+
+---
+
+# 2. UI / DESIGN RULE
+
+The application must have a premium enterprise SaaS design.
+
+Use:
+
+- modern enterprise HRMS layout
+- professional typography
+- compact but readable cards
+- consistent spacing
+- responsive desktop/tablet/mobile design
+- professional tables
+- professional forms
+- clear status badges
+- proper empty states
+- proper loading states
+- proper error states
+- confirmation dialogs
+- success notifications
+- validation messages
+- accessible controls
+
+Use a consistent design system.
+
+Primary visual direction:
+
+```text
+Dark enterprise sidebar
+White/light main content
+Professional blue/green accent system
+Rounded cards
+Subtle borders
+Soft shadows
+Compact enterprise tables
+Professional modal/dialog design
+```
+
+IMPORTANT:
+
+Do NOT make oversized cards.
+
+Do NOT make unnecessary decorative paragraphs.
+
+Do NOT fill pages with explanatory text.
+
+Prefer:
+
+```text
+Label
+Value
+Status
+Action
+```
+
+over long descriptions.
+
+The interface must feel like a real enterprise HRMS.
+
+---
+
+# 3. GLOBAL APPLICATION SHELL
+
+Create:
+
+### Header
+
+Include:
+
+- ZKC INDIA ENTERPRISE HRMS logo/brand
+- branch selector
+- current role indicator
+- notifications
+- current date/time
+- theme toggle
+- profile menu
+- logout
+
+### Sidebar
+
+Organize modules professionally.
+
+Use expandable sections.
+
+Main sections:
+
+```text
+WORKSPACE
+
+PEOPLE & TALENT
+
+TIME & ATTENDANCE
+
+FIELD OPERATIONS
+
+PROJECTS & LAB
+
+PAYROLL & FINANCE
+
+ENGAGEMENT
+
+SUPPORT & EXIT
+
+ADMIN & INTELLIGENCE
+```
+
+Do not create duplicate menus.
+
+Features that logically belong inside a module should be internal tabs/submenus rather than separate sidebar modules.
+
+---
+
+# 4. CANONICAL BRANCH MASTER
+
+There must be exactly 3 active branches:
+
+```text
+Lightcircle Jaidev Vihar
+Lightcircle Bapuji Nagar
+Zumia Homes Bapuji Nagar
+```
+
+Create one centralized Branch Master.
+
+Every module must reference:
+
+```text
+branchId
+```
+
+Do NOT maintain separate branch arrays in different modules.
+
+Branch must be shared by:
+
+- Employee
+- Employee Mapping
+- Attendance
+- Leave
+- Shift
+- Payroll
+- Assets
+- Provisioning
+- Gate Pass
+- Expenses
+- Loans
+- Travel
+- Reports
+- Dashboard
+
+Historical records may preserve old branch information where required.
+
+Active dropdowns must show only the 3 active branches.
+
+---
+
+# 5. USER ROLES / RBAC
+
+Create centralized RBAC.
+
+Core roles:
+
+```text
+Super Administrator
+HR Manager
+Manager
+Training Manager
+Finance / Payroll
+Employee
+```
+
+Do NOT hardcode role checks throughout components.
+
+Create one centralized permission system.
+
+Actions:
+
+```text
+View
+Create
+Edit
+Delete
+Approve
+Reject
+Export
+Manage
+```
+
+Permissions must be checked at:
+
+```text
+Sidebar
+Route
+Component
+Action
+Data layer
+```
+
+Hiding a button is NOT sufficient.
+
+Unauthorized direct action must also be blocked.
+
+---
+
+# 6. ROLES MANAGEMENT
+
+Create:
+
+```text
+Roles Management
+```
+
+Only:
+
+```text
+Super Administrator
+HR Manager
+```
+
+can access it.
+
+Functions:
+
+```text
+View Roles
+Create Role
+Edit Role
+Assign Role
+Manage Permissions
+View Role Users
+View Role History
+```
+
+Super Admin has full authority.
+
+HR cannot:
+
+- modify Super Admin
+- remove Super Admin
+- grant unrestricted Super Admin access
+
+---
+
+# 7. EMPLOYEE ROLE & PROMOTION MANAGEMENT
+
+Separate:
+
+### System Role
+
+from:
+
+### Employee Designation / Position
+
+Example:
+
+```text
+System Role:
+Manager
+
+Designation:
+Branch Manager
+```
+
+These are NOT the same thing.
+
+Create:
+
+```text
+Employee Role Assignment
+Promotions & Position Changes
+```
+
+Support:
+
+```text
+Promotion
+Demotion
+Role Change
+Designation Change
+Department Change
+Branch Transfer
+Reporting Manager Change
+Temporary Assignment
+```
+
+Every change must maintain history.
+
+Never overwrite historical records.
+
+---
+
+# 8. EMPLOYEES DIRECTORY
+
+Create professional employee directory.
+
+Functions:
+
+```text
+Add Employee
+Edit Employee
+View Employee
+Search
+Filter
+Branch Filter
+Department Filter
+Role Filter
+Designation Filter
+Status Filter
+Export
+Open 360° Dossier
+Change Role
+Promotion
+```
+
+Employee ID must be unique.
+
+Employee code must be unique.
+
+Email must be unique.
+
+Never generate IDs from:
+
+```text
+employees.length
+```
+
+Use:
+
+```text
+maximum existing numeric ID + 1
+```
+
+or a guaranteed unique generator.
+
+---
+
+# 9. ADD EMPLOYEE / ONBOARDING
+
+Remove unnecessary Onboarding Dashboard.
+
+Open onboarding directly into the employee onboarding workflow.
+
+Use a clean sequential form.
+
+### Step 1 — Personal & Contact
+
+Fields:
+
+```text
+First Name
+Last Name
+Date of Birth
+Gender
+Mobile
+Email
+Current Address
+Permanent Address
+Emergency Contact
+Emergency Phone
+```
+
+---
+
+# 10. ROLE & DEPARTMENT
+
+Fields:
+
+```text
+Department
+Designation
+Branch
+Reporting Manager
+Joining Date
+Employment Type
+```
+
+Employment Type dropdown must contain ONLY:
+
+```text
+Provision
+```
+
+Do not show unrelated employment types.
+
+Remove unnecessary fields such as:
+
+```text
+Work Location
+Employee Status
+HRMS Access Role
+Live GPS
+```
+
+from this onboarding step if they are not part of the approved design.
+
+---
+
+# 11. BANK & STATUTORY
+
+Bank payment method:
+
+```text
+Bank Transfer
+Cash
+```
+
+ONLY.
+
+Employee bank details:
+
+```text
+Bank Name
+Bank Branch Name
+Account Holder Name
+Account Number
+Confirm Account Number
+IFSC Code
+Account Type
+Payment Mode
+```
+
+Statutory settings:
+
+```text
+PF Applicable
+ESI Applicable
+PT Applicable
+Tax Regime
+PAN
+Aadhaar
+UAN
+PF Member ID
+ESI Number
+```
+
+---
+
+# 12. PF LOGIC
+
+PF must NOT be forced on every employee.
+
+Employee can select:
+
+```text
+PF Applicable = Yes
+PF Applicable = No
+```
+
+If:
+
+```text
+PF Applicable = No
+```
+
+then:
+
+```text
+Employee PF = ₹0
+Employer PF = ₹0
+EPS = ₹0
+```
+
+If:
+
+```text
+PF Applicable = Yes
+```
+
+calculate PF according to the configured statutory rules.
+
+Do NOT hardcode PF into the employee's CTC blindly.
+
+Create centralized statutory configuration so HR/Super Admin can configure applicable PF rules.
+
+Payroll must read the employee's PF applicability and configuration.
+
+---
+
+# 13. COMPENSATION
+
+Create professional CTC setup.
+
+Fields:
+
+```text
+Annual CTC
+Monthly CTC
+Basic
+HRA
+Conveyance
+Medical
+Special Allowance
+Other Earnings
+```
+
+Calculation basis:
+
+```text
+Fixed Amount
+% of CTC
+% of Basic
+```
+
+Show:
+
+```text
+Monthly Earnings
+Annual Earnings
+Employer Contributions
+Employee Deductions
+Estimated Take Home
+```
+
+Automatically calculate Special Allowance as balancing amount where applicable.
+
+Do not create incorrect duplicate calculations.
+
+---
+
+# 14. ONBOARDING DOCUMENTS
+
+Mandatory documents:
+
+```text
+Aadhaar Card
+PAN Card
+Bank Passbook
+```
+
+These are REQUIRED.
+
+Optional:
+
+```text
+Experience Certificate
+Educational Certificate
+Offer Letter
+Bank Document
+PF Document
+ESI Document
+Other
+```
+
+Optional documents must never block onboarding.
+
+Support:
+
+```text
+Upload
+Preview
+Replace
+Remove
+Download
+Verify
+Reject
+```
+
+Keep the existing professional document-card design.
+
+Do NOT redesign it unnecessarily.
+
+---
+
+# 15. ONBOARDING WORKFLOW
+
+Use a sequential workflow:
+
+```text
+New Joiner
+↓
+Personal & Contact
+↓
+Role & Department
+↓
+Bank & Statutory
+↓
+Compensation
+↓
+Mandatory Documents
+↓
+Onboarding Completion
+↓
+Provisioning
+↓
+Probation
+```
+
+Every stage must persist.
+
+Refresh browser and reopen — progress must remain.
+
+---
+
+# 16. PROVISIONING
+
+Create a professional Provisioning workflow.
+
+Provisioning items:
+
+```text
+Corporate Email
+Software Access
+ID Card
+Laptop
+Desktop
+Mobile
+SIM
+Branch Kit
+Other Assets
+```
+
+Each item:
+
+```text
+Required
+Assigned
+Issued
+Acknowledged
+Returned
+```
+
+Allow:
+
+```text
+Add New Asset
+Assign Asset
+Edit Asset
+Return Asset
+View Asset History
+```
+
+No fake paragraph-heavy cards.
+
+Use compact enterprise UI.
+
+---
+
+# 17. ASSET INVENTORY
+
+Create centralized Asset Inventory.
+
+Asset fields:
+
+```text
+Asset ID
+Asset Type
+Asset Name
+Brand
+Model
+Serial Number
+Branch
+Location
+Condition
+Status
+Assigned Employee
+Issue Date
+Return Date
+```
+
+Asset statuses:
+
+```text
+Available
+Assigned
+Under Maintenance
+Returned
+Retired
+Lost
+```
+
+Prevent duplicate assignment.
+
+If:
+
+```text
+asset.status = Assigned
+```
+
+do not allow another active employee assignment.
+
+---
+
+# 18. ASSET RETURN
+
+When returned:
+
+Inventory:
+
+```text
+Available
+```
+
+Assignment:
+
+```text
+Closed
+```
+
+Provisioning:
+
+```text
+Returned
+```
+
+Employee 360:
+
+```text
+Returned
+```
+
+All modules must reflect the same state.
+
+---
+
+# 19. PROBATION TRACKING
+
+Use 6-stage workflow:
+
+```text
+1. Probation Started
+2. Provisioning / Asset Allocation
+3. LMS Training
+4. Attendance Evaluation
+5. Probation Feedback
+6. Final Review
+```
+
+Do NOT create a separate HR Confirmation stage.
+
+Every stage must have:
+
+```text
+Status
+Date
+Completed By
+Remarks
+Audit
+```
+
+Next stage must remain locked until previous stage is completed.
+
+---
+
+# 20. LMS / TRAINING
+
+Create:
+
+```text
+Training & Development
+LMS
+```
+
+Training can be:
+
+```text
+Course
+Workshop
+Certification
+Assessment
+```
+
+Employee training must be connected by employeeId.
+
+Support:
+
+```text
+Assign Course
+Start Course
+Complete Course
+Quiz
+Score
+Attendance
+Certificate
+Completion Date
+```
+
+For LMS completion provide:
+
+```text
+Complete & Continue
+```
+
+so the user can finish the current requirement and move directly to the next probation stage.
+
+Do not create fake training completion.
+
+---
+
+# 21. ATTENDANCE
+
+Support:
+
+```text
+Punch In
+Punch Out
+Web Punch
+Selfie Punch
+Kiosk Punch
+Correction Request
+Correction Approval
+Late Mark
+Overtime
+Missing Punch
+Working Days
+Payable Days
+LOP
+```
+
+Attendance must use:
+
+```text
+employeeId
+branchId
+shiftId
+```
+
+---
+
+# 22. SHIFT & ATTENDANCE RULES
+
+Use the existing centralized Shift & Holidays functionality.
+
+Do NOT create another timing system.
+
+Rules should support:
+
+```text
+Shift Start
+Shift End
+Break
+Lunch
+Grace Period
+Late Deduction
+Early Leaving Deduction
+Overtime
+Weekly Off
+Holiday
+```
+
+Payroll must read attendance rules.
+
+---
+
+# 23. LEAVE
+
+Support:
+
+```text
+CL
+SL
+EL
+Other Leave
+```
+
+Workflow:
+
+```text
+Employee Apply
+↓
+Manager / HR Review
+↓
+Approve / Reject
+↓
+Leave Balance Update
+↓
+Attendance Update
+↓
+Payroll LOP Calculation
+```
+
+Rejecting leave must restore any deducted balance.
+
+---
+
+# 24. EMPLOYEE MAPPING
+
+Employee Mapping should connect:
+
+```text
+Branch
+Department
+Designation
+Reporting Manager
+Shift
+Biometric/Kiosk
+Leave Policy
+Salary Structure
+PF/ESI
+Cost Center
+Assets
+Team
+```
+
+All mappings must be effective-dated.
+
+Maintain mapping history.
+
+---
+
+# 25. EMPLOYEE 360° DOSSIER
+
+Create a single employee 360° source.
+
+Tabs:
+
+```text
+1. Overview
+2. Employment
+3. Bank & Statutory
+4. Attendance
+5. Payroll & Payslips
+6. Tasks & Projects
+7. Performance
+8. Training & LMS
+9. Electrical Tools
+10. Site Visits & GPS
+11. Staff Movement
+12. Activity & Timeline
+13. Assets & Documents
+14. Mapping
+```
+
+Every tab must show REAL records for that employee.
+
+If no data:
+
+```text
+No records available yet.
+```
+
+Never display fabricated records.
+
+---
+
+# 26. PERFORMANCE
+
+Support:
+
+```text
+Goals
+KPIs
+OKRs
+Quarterly Review
+Annual Appraisal
+Manager Feedback
+Employee Feedback
+Rating
+PIP
+Promotion
+```
+
+Quarterly Review fields:
+
+```text
+Employee
+Period
+Reviewer
+Goals
+Achievements
+Rating
+Feedback
+Status
+```
+
+Annual Appraisal:
+
+```text
+Employee
+Appraisal Period
+Reviewer
+Goals
+Performance Rating
+Strengths
+Improvement Areas
+Final Comments
+Approval
+Effective Date
+```
+
+All must persist.
+
+---
+
+# 27. PROMOTION
+
+Promotion workflow:
+
+```text
+Draft
+↓
+Submitted
+↓
+Pending Approval
+↓
+Approved
+↓
+Scheduled
+↓
+Effective
+```
+
+Fields:
+
+```text
+Employee
+Current Role
+New Role
+Current Designation
+New Designation
+Department
+Branch
+Reporting Manager
+Effective Date
+Reason
+Remarks
+Salary Revision
+New CTC
+Approved By
+Approved Date
+```
+
+After approval:
+
+Employee Master must update.
+
+Salary Revision must be created.
+
+Future payroll must use new salary.
+
+Historical payroll must remain unchanged.
+
+---
+
+# 28. PAYROLL
+
+Payroll must read:
+
+```text
+Employee Master
+Salary Structure
+Employee Mapping
+Attendance
+Leave
+LOP
+Loans
+Allowances
+Expenses
+Statutory Rules
+Salary Revisions
+```
+
+Workflow:
+
+```text
+Prepare Salary
+↓
+Review Salary
+↓
+Approve Salary
+↓
+Finalize / Lock
+↓
+Ready to Pay
+↓
+Pay Salary
+↓
+Paid
+```
+
+Approved does NOT mean Paid.
+
+---
+
+# 29. PAYROLL CALCULATION
+
+Calculate:
+
+```text
+Basic
+HRA
+Conveyance
+Medical
+Special Allowance
+Other Earnings
+Gross Salary
+PF
+ESI
+PT
+TDS
+Loan EMI
+LOP
+Other Deductions
+Total Deductions
+Net Salary
+```
+
+PF:
+
+```text
+PF = 0
+```
+
+when PF is disabled.
+
+Otherwise calculate according to configured statutory rules.
+
+Payroll must support mid-month joining proration.
+
+Prevent duplicate payroll for the same:
+
+```text
+employeeId + month + year
+```
+
+---
+
+# 30. SALARY PAYMENT
+
+Payment methods:
+
+```text
+Bank Transfer
+Cash
+```
+
+Bank Transfer requires:
+
+```text
+Verified Bank Account
+Payment Amount
+Payment Date
+Bank
+Account
+IFSC
+Transaction / UTR
+```
+
+Cash requires:
+
+```text
+Cash Payment
+Receipt Number
+Acknowledgement
+Payment Date
+```
+
+Payment states:
+
+```text
+Ready to Pay
+Prepared
+Processing
+Paid
+Failed
+Returned
+Cancelled
+```
+
+Never automatically mark salary as Paid when payroll is generated.
+
+---
+
+# 31. PAYMENT SECURITY
+
+Prevent:
+
+```text
+Duplicate payment
+Duplicate UTR
+Payment before payroll finalization
+Bank payment with unverified bank
+```
+
+Maintain payment audit:
+
+```text
+Prepared By
+Approved By
+Paid By
+Payment Date
+UTR
+Receipt
+Status
+```
+
+---
+
+# 32. PAYSLIP
+
+Generate payslip dynamically from finalized payroll.
+
+Include:
+
+```text
+Company
+Employee
+Employee ID
+Designation
+Branch
+Payroll Month
+Basic
+HRA
+Allowances
+Gross
+PF
+ESI
+PT
+TDS
+Other Deductions
+Net Salary
+Payment Status
+Payment Date
+UTR / Receipt where applicable
+```
+
+No hardcoded salary amounts.
+
+---
+
+# 33. STAFF ALLOWANCES
+
+Support:
+
+```text
+Allowance Type
+Employee
+Amount
+Month
+Reason
+Approval
+Status
+```
+
+Allowances must feed payroll.
+
+---
+
+# 34. EXPENSES & LOANS
+
+Expenses:
+
+```text
+Travel
+Food
+Accommodation
+Local Conveyance
+Other
+```
+
+Loans:
+
+```text
+Loan Type
+Principal
+Interest
+EMI
+Start Date
+End Date
+Outstanding
+Recovery Status
+```
+
+Loan EMI must feed payroll deductions.
+
+---
+
+# 35. TOUR / TRAVEL CLAIMS
+
+Workflow:
+
+```text
+Employee Submit
+↓
+Manager Review
+↓
+HR/Finance Approval
+↓
+Approved
+↓
+Payment
+```
+
+Expenses must remain linked to employeeId.
+
+---
+
+# 36. ELECTRICAL TOOLS LAB
+
+Create professional enterprise module:
+
+```text
+Tool Master & Inventory
+Active Custody & Handover
+Tool Gate Passes
+Calibration & Maintenance
+Lab Audit & Valuation
+```
+
+Tool fields:
+
+```text
+Tool ID
+Name
+Brand
+Model
+Serial Number
+Category
+Branch
+Location
+Condition
+Calibration Due
+Custodian
+Status
+```
+
+Prevent duplicate custody.
+
+Support:
+
+```text
+Issue
+Handover
+Return
+Calibration
+Maintenance
+Audit
+```
+
+---
+
+# 37. GATE PASS
+
+Workflow:
+
+```text
+HR / Manager Create
+↓
+Pending Super Admin Approval
+↓
+Super Admin Approve / Reject
+↓
+Ready for Out
+↓
+Employee Mark Out
+↓
+Out / Active
+↓
+Employee Confirm Return
+↓
+Pending Verification
+↓
+Super Admin Verify
+↓
+Completed
+```
+
+ONLY Super Admin can:
+
+```text
+Approve
+Reject
+Verify Return
+Complete
+```
+
+HR and Manager can:
+
+```text
+Create / Apply
+```
+
+Employee can:
+
+```text
+Mark Out
+Confirm Return
+```
+
+Do not allow unauthorized roles to execute restricted actions even through direct function calls.
+
+---
+
+# 38. EXIT MANAGEMENT
+
+Support:
+
+```text
+Resignation
+Notice Period
+Manager Approval
+HR Approval
+Exit Interview
+Clearance
+Asset Return
+IT Clearance
+Finance Clearance
+HR Clearance
+Final Working Day
+```
+
+---
+
+# 39. FULL & FINAL
+
+Calculate:
+
+```text
+Final Salary
+Pending Salary
+Leave Encashment
+Gratuity
+Notice Recovery
+Loan Recovery
+Asset Recovery
+Other Deductions
+```
+
+Then:
+
+```text
+Final Settlement
+↓
+Payment
+↓
+Relieving Letter
+↓
+Experience Letter
+```
+
+---
+
+# 40. HR LETTERS
+
+Generate:
+
+```text
+Offer Letter
+Appointment Letter
+Salary Revision Letter
+Promotion Letter
+Transfer Letter
+Experience Letter
+Relieving Letter
+Warning Letter
+Increment Letter
+```
+
+Use employee's actual data.
+
+Never hardcode employee names.
+
+---
+
+# 41. NOTIFICATIONS
+
+Central notification system.
+
+Events:
+
+```text
+Leave Submitted
+Leave Approved
+Leave Rejected
+Payroll Ready
+Payroll Approved
+Salary Paid
+Promotion Submitted
+Promotion Approved
+Training Assigned
+Training Completed
+Probation Stage Completed
+Gate Pass Pending
+Gate Pass Approved
+Document Pending
+Birthday
+```
+
+Use real notification records.
+
+---
+
+# 42. CELEBRATIONS
+
+Celebrations & Gallery:
+
+```text
+Birthdays
+Work Anniversaries
+Company Holidays
+Festivals
+Employee Celebrations
+Birthday Wishes
+```
+
+Birthday notifications must be generated from canonical Employee Master DOB.
+
+---
+
+# 43. REPORTS
+
+Create centralized Reports & Export Manager.
+
+Reports:
+
+```text
+Employee Report
+Attendance Report
+Leave Report
+Payroll Report
+Payment Report
+Branch Report
+Asset Report
+Training Report
+Performance Report
+Promotion Report
+Expense Report
+Loan Report
+Exit Report
+Full & Final Report
+```
+
+Support:
+
+```text
+Search
+Filter
+Branch
+Department
+Date
+Export Excel
+```
+
+---
+
+# 44. DASHBOARD
+
+Dashboard must be dynamic.
+
+Show:
+
+```text
+Total Employees
+Active Employees
+Onboarding
+Probation
+Attendance
+Pending Leaves
+Payroll
+Pending Payments
+Assets
+Training
+Performance
+Exits
+```
+
+Branch-wise data must update when branch filter changes.
+
+No fake KPI numbers.
+
+---
+
+# 45. AUDIT TRAIL
+
+Every important mutation must create an audit event.
+
+Audit:
+
+```text
+Employee Created
+Employee Edited
+Role Changed
+Promotion
+Salary Revision
+Bank Updated
+Document Uploaded
+Document Verified
+Asset Issued
+Asset Returned
+Leave Approved
+Payroll Generated
+Payroll Approved
+Payroll Finalized
+Salary Paid
+Training Completed
+Gate Pass Approved
+Exit Approved
+```
+
+Audit record:
+
+```text
+Actor
+Actor Role
+Action
+Entity
+Entity ID
+Old Value
+New Value
+Timestamp
+Branch
+```
+
+---
+
+# 46. DATA PERSISTENCE
+
+All business data must persist.
+
+Refresh browser:
+
+```text
+Data remains.
+```
+
+Logout/login:
+
+```text
+Data remains.
+```
+
+Do not use temporary React state as the only storage for important records.
+
+Do not use:
+
+```text
+URL.createObjectURL()
+```
+
+as permanent document storage.
+
+Create a centralized persistence/data layer.
+
+---
+
+# 47. DATA RELATIONSHIPS
+
+Important relationships:
+
+```text
+Employee
+  ├── employeeId
+  ├── branchId
+  ├── departmentId
+  ├── designationId
+  ├── reportingManagerId
+  ├── roleId
+  ├── salaryStructureId
+  ├── bankDetails
+  ├── statutoryDetails
+  ├── documents
+  ├── onboarding
+  ├── provisioning
+  ├── probation
+  ├── attendance
+  ├── leave
+  ├── payroll
+  ├── payments
+  ├── assets
+  ├── training
+  ├── performance
+  ├── promotions
+  ├── expenses
+  ├── loans
+  ├── gatePasses
+  ├── exit
+  └── fullAndFinal
+```
+
+Every relation must use stable IDs.
+
+---
+
+# 48. NO FAKE DATA RULE
+
+Seed/demo data may exist ONLY as initial demo records.
+
+Once a real employee is created:
+
+Do not show unrelated fake records in that employee's 360° profile.
+
+Do not invent:
+
+```text
+Training
+Performance
+Tasks
+Assets
+Attendance
+Reviews
+```
+
+If no real record exists:
+
+```text
+No records available yet.
+```
+
+---
+
+# 49. NO HARD-CODED ACTORS
+
+Never use:
+
+```text
+Dr. Vikramaditya Rao
+Priya Narayanan
+Aakash Venkatesh
+```
+
+as fixed workflow actors.
+
+Use the actual authenticated user.
+
+---
+
+# 50. SECURITY
+
+Validate:
+
+```text
+Authentication
+Authorization
+Role
+Branch
+Employee ownership
+Approval authority
+Data access
+```
+
+Employees should only see their permitted records.
+
+Managers should only access authorized employees/branches.
+
+HR should access HR-scoped records.
+
+Finance should access finance/payroll records.
+
+Super Admin has full access.
+
+---
+
+# 51. BRANCH ACCESS
+
+Super Admin:
+
+```text
+All 3 branches
+```
+
+HR:
+
+```text
+Configured HR scope
+```
+
+Manager:
+
+```text
+Authorized branch/team
+```
+
+Employee:
+
+```text
+Own branch / own records
+```
+
+Branch filtering must be enforced in the data layer.
+
+---
+
+# 52. EMPLOYEE LIFECYCLE TEST
+
+Create a fresh employee:
+
+```text
+Test Employee
+```
+
+Then verify:
+
+```text
+Employee Created
+↓
+Onboarding
+↓
+Mandatory Documents
+↓
+Provisioning
+↓
+Asset Assignment
+↓
+Probation
+↓
+LMS
+↓
+Attendance Evaluation
+↓
+Probation Feedback
+↓
+Final Review
+↓
+Full-Time Confirmation
+↓
+Employee 360
+↓
+Attendance
+↓
+Leave
+↓
+Payroll
+↓
+Payment
+↓
+Payslip
+↓
+Performance
+↓
+Promotion
+↓
+Salary Revision
+↓
+Future Payroll
+↓
+Exit
+↓
+Full & Final
+```
+
+The same employeeId must be visible throughout.
+
+---
+
+# 53. PROMOTION TEST
+
+Example:
+
+```text
+Employee:
+Sales Executive
+
+Promotion:
+Manager
+
+Designation:
+Branch Manager
+
+New Branch:
+Lightcircle Jaidev Vihar
+
+New CTC:
+₹X
+
+Effective Date:
+Future Date
+```
+
+Verify:
+
+Before effective date:
+
+```text
+Old Role
+Old Designation
+Old Salary
+```
+
+After effective date:
+
+```text
+New Role
+New Designation
+New Salary
+```
+
+Historical payroll remains unchanged.
+
+---
+
+# 54. PF TEST
+
+Test employee A:
+
+```text
+PF Applicable = No
+```
+
+Expected:
+
+```text
+Employee PF = ₹0
+Employer PF = ₹0
+```
+
+Test employee B:
+
+```text
+PF Applicable = Yes
+```
+
+Expected:
+
+```text
+PF calculated according to configured statutory rule
+```
+
+Payroll must reflect the difference.
+
+---
+
+# 55. PAYMENT TEST
+
+Test:
+
+```text
+Bank Transfer
+```
+
+Verify:
+
+```text
+Finalized payroll
+↓
+Prepare Payment
+↓
+Processing
+↓
+Enter UTR
+↓
+Confirm Paid
+↓
+Payment History
+↓
+Payslip
+```
+
+Test:
+
+```text
+Cash
+```
+
+Verify:
+
+```text
+Cash Payment
+↓
+Receipt
+↓
+Acknowledgement
+↓
+Paid
+```
+
+---
+
+# 56. ASSET TEST
+
+Employee A:
+
+```text
+Laptop-001
+```
+
+assigned.
+
+Attempt to assign:
+
+```text
+Laptop-001
+```
+
+to Employee B.
+
+Expected:
+
+```text
+BLOCKED
+```
+
+Return Laptop-001.
+
+Expected:
+
+```text
+Available
+```
+
+Then assign to Employee B.
+
+Expected:
+
+```text
+SUCCESS
+```
+
+---
+
+# 57. DOCUMENT TEST
+
+Mandatory:
+
+```text
+Aadhaar
+PAN
+Bank Passbook
+```
+
+Without these:
+
+```text
+Onboarding cannot complete.
+```
+
+Optional documents can remain empty.
+
+---
+
+# 58. REFRESH / PERSISTENCE TEST
+
+After every important operation:
+
+```text
+Refresh browser.
+Logout.
+Login again.
+Open Employee 360.
+```
+
+Data must remain.
+
+---
+
+# 59. ERROR HANDLING
+
+Every API/data operation must have:
+
+```text
+Loading
+Success
+Error
+Empty
+Retry
+Validation
+```
+
+Never silently fail.
+
+Show professional toast/dialog messages.
+
+---
+
+# 60. RESPONSIVENESS
+
+Must work properly on:
+
+```text
+14-inch laptop
+Desktop
+Tablet
+Mobile
+```
+
+Do not create horizontal overflow unnecessarily.
+
+Tables should have responsive scrolling where required.
+
+---
+
+# 61. PERFORMANCE
+
+Avoid:
+
+```text
+Unnecessary re-renders
+Duplicated data
+Huge component files where avoidable
+Repeated localStorage reads
+Repeated calculations
+```
+
+Use reusable:
+
+```text
+Hooks
+Services
+Utilities
+Components
+Types
+Validation
+Data layer
+```
+
+---
+
+# 62. ARCHITECTURE
+
+Use clean separation:
+
+```text
+src/
+ ├── components/
+ ├── modules/
+ ├── context/
+ ├── hooks/
+ ├── services/
+ ├── utils/
+ ├── types/
+ ├── data/
+ ├── constants/
+ └── permissions/
+```
+
+Do not duplicate business logic across components.
+
+Centralize calculations.
+
+Centralize permissions.
+
+Centralize employee relationships.
+
+Centralize branch data.
+
+Centralize statutory calculations.
+
+---
+
+# 63. IMPORTANT — DO NOT CREATE DUPLICATE SYSTEMS
+
+There must be ONE:
+
+```text
+Employee Master
+Branch Master
+RBAC System
+Payroll Engine
+Attendance Rule Engine
+Leave Engine
+Asset Inventory
+Notification System
+Audit System
+Persistence Layer
+```
+
+Do not create another version of an existing feature.
+
+---
+
+# 64. PRODUCTION-QUALITY VALIDATION
+
+Before declaring completion:
+
+Run:
+
+```bash
+npm install
+npm run typecheck
+npm run lint
+npm run build
+npm run test
+```
+
+If scripts do not exist, create appropriate scripts.
+
+Fix all TypeScript errors.
+
+Fix all runtime errors.
+
+Fix all console errors.
+
+Fix broken routes.
+
+Fix broken imports.
+
+Fix missing state updates.
+
+Fix persistence bugs.
+
+---
+
+# 65. FINAL AUTOMATED AUDIT
+
+Create a functional audit checklist covering:
+
+```text
+Employee
+Onboarding
+Documents
+Provisioning
+Assets
+Probation
+LMS
+Attendance
+Leave
+Performance
+Promotion
+Employee Mapping
+Employee 360
+Payroll
+PF
+ESI
+PT
+TDS
+Salary Payment
+Payslip
+Expenses
+Loans
+Travel
+Gate Pass
+Electrical Tools
+Exit
+Full & Final
+Reports
+Notifications
+RBAC
+Branches
+Audit
+Persistence
+```
+
+Every critical feature must be:
+
+```text
+PASS
+```
+
+before declaring the system complete.
+
+---
+
+# 66. FINAL SUCCESS CONDITION
+
+The system is complete ONLY when:
+
+```text
+ONE EMPLOYEE
+```
+
+can move through:
+
+```text
+Recruitment
+→ Onboarding
+→ Documents
+→ Provisioning
+→ Probation
+→ Training
+→ Attendance
+→ Leave
+→ Performance
+→ Confirmation
+→ Employee 360
+→ Payroll
+→ Salary Payment
+→ Payslip
+→ Promotion
+→ Salary Revision
+→ Future Payroll
+→ Exit
+→ Full & Final
+```
+
+without manually copying employee data between modules.
+
+All modules must use the same canonical employeeId.
+
+All important data must persist.
+
+All permissions must be enforced.
+
+All calculations must be dynamic.
+
+All statuses must represent real workflow state.
+
+No fake records.
+
+No hardcoded actors.
+
+No stale branch defaults.
+
+No duplicate employees.
+
+No duplicate assets.
+
+No duplicate payroll.
+
+No duplicate payments.
+
+---
+
+# 67. FINAL REPORT
+
+At the end provide:
+
+### Architecture Summary
+
+### Module List
+
+### Database/Data Model
+
+### Employee Lifecycle
+
+### RBAC Matrix
+
+### Branch Master
+
+### Payroll Calculation Logic
+
+### PF/ESI/PT/TDS Logic
+
+### Salary Payment Logic
+
+### Asset Logic
+
+### Training/LMS Logic
+
+### Performance & Promotion Logic
+
+### Exit/F&F Logic
+
+### Persistence Strategy
+
+### Audit Strategy
+
+### Security Strategy
+
+### Testing Results
+
+And a final table:
+
+| Module | Dynamic | Persistent | Integrated | RBAC | Tested | Status |
+|---|---|---|---|---|---|---|
+| Employee | YES/NO | YES/NO | YES/NO | YES/NO | YES/NO | PASS/FAIL |
+| Onboarding | | | | | | |
+| Documents | | | | | | |
+| Provisioning | | | | | | |
+| Probation | | | | | | |
+| Attendance | | | | | | |
+| Leave | | | | | | |
+| Payroll | | | | | | |
+| Salary Payment | | | | | | |
+| Payslip | | | | | | |
+| Assets | | | | | | |
+| Training | | | | | | |
+| Performance | | | | | | |
+| Promotion | | | | | | |
+| Employee 360 | | | | | | |
+| Exit | | | | | | |
+| Full & Final | | | | | | |
+| Reports | | | | | | |
+| RBAC | | | | | | |
+| Audit | | | | | | |
+
+Do NOT claim:
+
+**COMPLETE**
+
+if any Critical workflow is broken.
+
+Final status must be:
+
+**PASS — Complete A–Z HRMS lifecycle is functional, dynamic, persistent and interconnected**
+
+OR:
+
+**FAIL — Critical issues remain**
+
+If FAIL, list:
+
+```text
+Module
+File
+Function
+Problem
+Severity
+Required Fix
+```
+
+Do not hide remaining problems.
+
+---
+
+# MOST IMPORTANT INSTRUCTION
+
+Build the HRMS as ONE interconnected enterprise system.
+
+Do not build separate demo pages.
+
+Do not optimize only for screenshots.
+
+Optimize for:
+
+```text
+REAL DATA
+REAL WORKFLOW
+REAL RELATIONSHIPS
+REAL PERMISSIONS
+REAL CALCULATIONS
+REAL PERSISTENCE
+REAL AUDIT
+REAL EMPLOYEE LIFECYCLE
+```
+
+The UI must remain professional and consistent throughout the entire application.
